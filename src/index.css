@@ -1,18 +1,26 @@
+/* Custom fonts for Arabic */
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@300;400;500;600;700&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-/* Custom fonts for Arabic */
-@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@300;400;500;600;700&display=swap');
-
-/* Font classes */
+/* Arabic font */
 .font-arabic {
   font-family: 'Noto Sans Arabic', sans-serif;
 }
 
-/* Smooth scrolling */
-html {
-  scroll-behavior: smooth;
+/* RTL support */
+[dir="rtl"] {
+  direction: rtl;
+}
+
+/* Brand colors as CSS variables */
+:root {
+  --color-primary: #fdba12;
+  --color-primary-dark: #faa41a;
+  --color-secondary: #f97316;
+  --color-accent: #fbbf24;
 }
 
 /* Custom scrollbar */
@@ -25,12 +33,12 @@ html {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #fdba12;
+  background: var(--color-primary);
   border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #faa41a;
+  background: var(--color-primary-dark);
 }
 
 /* Animation utilities */
@@ -45,18 +53,21 @@ html {
   }
 }
 
-.animate-fadeInUp {
+.animate-fade-in-up {
   animation: fadeInUp 0.6s ease-out;
 }
 
-/* RTL support improvements */
-[dir="rtl"] .rtl\:space-x-reverse > :not([hidden]) ~ :not([hidden]) {
-  --tw-space-x-reverse: 1;
+/* Responsive utilities */
+@media (max-width: 768px) {
+  .container {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
 }
 
-/* Brand colors as CSS variables */
-:root {
-  --ramz-yellow: #fdba12;
-  --ramz-orange: #faa41a;
-  --ramz-black: #333132;
+/* Print styles */
+@media print {
+  .no-print {
+    display: none !important;
+  }
 }

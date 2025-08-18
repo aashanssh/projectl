@@ -1,28 +1,10 @@
-import React, { useEffect, useRef } from 'react';
-import { MapPin, Users } from 'lucide-react';
+import React from 'react';
+import { MapPin, Users, ArrowRight } from 'lucide-react';
 import { useLanguage } from '../../contexts/LanguageContext';
+import { Link } from 'react-router-dom';
 
 const Hero: React.FC = () => {
   const { language, t } = useLanguage();
-  const logoRef = useRef<SVGSVGElement>(null);
-
-  useEffect(() => {
-    const logo = logoRef.current;
-    if (!logo) return;
-
-    // Animate the logo path drawing
-    const path = logo.querySelector('path');
-    if (path) {
-      const length = path.getTotalLength();
-      path.style.strokeDasharray = `${length}`;
-      path.style.strokeDashoffset = `${length}`;
-      
-      setTimeout(() => {
-        path.style.transition = 'stroke-dashoffset 1.2s ease-in-out';
-        path.style.strokeDashoffset = '0';
-      }, 500);
-    }
-  }, []);
 
   return (
     <section id="home" className="relative min-h-screen flex items-center justify-center overflow-hidden">
@@ -38,52 +20,18 @@ const Hero: React.FC = () => {
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 py-20 text-center">
         {/* Animated Logo */}
-        <div className="mb-8 flex justify-center">
+        <div className="mb-8 flex justify-center mt-20">
           <div className="relative">
-            <svg
-              ref={logoRef}
-              width="120"
-              height="120"
-              viewBox="0 0 120 120"
-              className="drop-shadow-lg"
-            >
-              <defs>
-                <linearGradient id="logoGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stopColor="#fdba12" />
-                  <stop offset="100%" stopColor="#faa41a" />
-                </linearGradient>
-              </defs>
-              <circle cx="60" cy="60" r="55" fill="url(#logoGradient)" />
-              <path
-                d="M30 45 Q60 20 90 45 Q75 60 60 75 Q45 60 30 45 Z"
-                fill="white"
-                stroke="white"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-              <text
-                x="60"
-                y="70"
-                textAnchor="middle"
-                className="fill-white font-bold text-2xl"
-              >
-                R
-              </text>
-            </svg>
-            <div className="absolute inset-0 rounded-full bg-yellow-400 opacity-20 animate-ping"></div>
+            <img
+              src="/logo.png"
+              alt="RAMZ Logo"
+              className="w-48 h-48 md:w-64 md:h-64 lg:w-80 lg:h-80 drop-shadow-lg"
+            />
+            <div className="absolute inset-0 rounded-full bg-yellow-400 opacity-20 animate-ping" style={{ animationDuration: '3s' }}></div>
           </div>
         </div>
 
         {/* Hero Content */}
-        <h1 className={`text-5xl md:text-7xl font-bold text-gray-900 mb-6 ${
-          language.code === 'ar' ? 'font-arabic' : ''
-        }`}>
-          <span className="bg-gradient-to-r from-yellow-500 to-orange-500 bg-clip-text text-transparent">
-            {language.code === 'en' ? 'RAMZ' : 'رمز'}
-          </span>
-        </h1>
-        
         <h2 className={`text-2xl md:text-4xl font-semibold text-gray-800 mb-4 ${
           language.code === 'ar' ? 'font-arabic' : ''
         }`}>
@@ -98,19 +46,24 @@ const Hero: React.FC = () => {
 
         {/* CTA Buttons */}
         <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-12">
-          <button className={`group bg-gradient-to-r from-yellow-400 to-orange-500 text-white px-8 py-4 rounded-full font-semibold text-lg hover:shadow-lg transform hover:scale-105 transition-all duration-300 flex items-center space-x-2 rtl:space-x-reverse ${
+          <Link to="/stations" className={`group bg-gradient-to-r from-yellow-400 to-orange-500 text-white px-8 py-4 rounded-full font-semibold text-lg hover:shadow-lg transform hover:scale-105 transition-all duration-300 flex items-center space-x-2 rtl:space-x-reverse ${
             language.code === 'ar' ? 'font-arabic' : ''
           }`}>
             <MapPin className="w-5 h-5" />
             <span>{t('hero.cta.stations')}</span>
-          </button>
-          
-          <button className={`group border-2 border-yellow-400 text-yellow-600 px-8 py-4 rounded-full font-semibold text-lg hover:bg-yellow-400 hover:text-white transform hover:scale-105 transition-all duration-300 flex items-center space-x-2 rtl:space-x-reverse ${
+          </Link>
+        </div>
+
+        {/* Learn More Button */}
+        <div className="text-center">
+          <Link to="/about" className={`inline-flex items-center text-lg text-gray-700 hover:text-yellow-600 transition-colors ${
             language.code === 'ar' ? 'font-arabic' : ''
           }`}>
-            <Users className="w-5 h-5" />
-            <span>{t('hero.cta.franchise')}</span>
-          </button>
+            <span className="mr-2 rtl:ml-2 rtl:mr-0">
+              {language.code === 'en' ? 'Learn More' : 'اعرف المزيد'}
+            </span>
+            <ArrowRight className="w-5 h-5" />
+          </Link>
         </div>
 
         {/* Stats */}

@@ -1,16 +1,15 @@
 import React from 'react';
 import { MapPin, Phone, Mail, Facebook, Twitter, Instagram, Linkedin } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import { useLanguage } from '../../contexts/LanguageContext';
 
 const Footer: React.FC = () => {
   const { language, t } = useLanguage();
 
   const quickLinks = [
-    { key: 'nav.stations', href: '#stations' },
-    { key: 'nav.services', href: '#services' },
-    { key: 'nav.franchise', href: '#franchise' },
-    { key: 'nav.careers', href: '#careers' },
-    { key: 'nav.support', href: '#support' }
+    { key: 'nav.stations', href: '/stations' },
+    { key: 'nav.franchise', href: '/franchise' },
+    { key: 'nav.support', href: '/support' }
   ];
 
   const socialLinks = [
@@ -27,15 +26,19 @@ const Footer: React.FC = () => {
           {/* Brand Section */}
           <div className="lg:col-span-1">
             <div className="flex items-center mb-4">
-              <div className="w-12 h-12 bg-gradient-to-br from-yellow-400 to-orange-500 rounded-full flex items-center justify-center">
-                <span className="text-white font-bold text-xl">R</span>
-              </div>
-              <div className={`ml-3 rtl:ml-0 rtl:mr-3 ${language.code === 'ar' ? 'font-arabic' : ''}`}>
-                <div className="text-xl font-bold">
-                  {language.code === 'en' ? 'RAMZ' : 'رمز'}
-                </div>
-                <div className="text-sm text-gray-400">
-                  {language.code === 'en' ? 'Petrol Stations' : 'للوقود'}
+              <div className="flex items-center space-x-3 rtl:space-x-reverse">
+                {/* Logo Image */}
+                <img
+                  src="/logo.png"
+                  alt="RAMZ Logo"
+                  className="w-20 h-20 drop-shadow-sm"
+                />
+                
+                {/* Company Description */}
+                <div className="text-left rtl:text-right">
+                  <div className="text-sm text-gray-400">
+                    {language.code === 'en' ? 'Petrol Stations' : 'محطات الوقود'}
+                  </div>
                 </div>
               </div>
             </div>
@@ -52,14 +55,14 @@ const Footer: React.FC = () => {
             <ul className="space-y-2">
               {quickLinks.map((link) => (
                 <li key={link.key}>
-                  <a
-                    href={link.href}
+                  <Link
+                    to={link.href}
                     className={`text-gray-400 hover:text-yellow-400 transition-colors ${
                       language.code === 'ar' ? 'font-arabic' : ''
                     }`}
                   >
                     {t(link.key)}
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>

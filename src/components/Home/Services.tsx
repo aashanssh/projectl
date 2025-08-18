@@ -1,6 +1,7 @@
 import React from 'react';
-import { Fuel, Car, Wrench, ShoppingCart, CreditCard, Coffee } from 'lucide-react';
+import { Fuel, Car, Wrench, ShoppingCart, CreditCard, Coffee, ArrowRight } from 'lucide-react';
 import { useLanguage } from '../../contexts/LanguageContext';
+import { Link } from 'react-router-dom';
 
 const Services: React.FC = () => {
   const { language, t } = useLanguage();
@@ -86,13 +87,16 @@ const Services: React.FC = () => {
           ))}
         </div>
 
-        {/* Call to Action */}
+        {/* CTA Section */}
         <div className="text-center mt-16">
-          <button className={`bg-gradient-to-r from-yellow-400 to-orange-500 text-white px-8 py-4 rounded-full font-semibold text-lg hover:shadow-lg transform hover:scale-105 transition-all duration-300 ${
+          <Link to="/support" className={`inline-flex items-center bg-yellow-500 text-white px-8 py-4 rounded-full font-semibold text-lg hover:bg-yellow-600 transform hover:scale-105 transition-all duration-300 ${
             language.code === 'ar' ? 'font-arabic' : ''
           }`}>
-            {t('common.more')}
-          </button>
+            <span className="mr-2 rtl:ml-2 rtl:mr-0">
+              {language.code === 'en' ? 'Get Support' : 'احصل على الدعم'}
+            </span>
+            <ArrowRight className="w-5 h-5" />
+          </Link>
         </div>
       </div>
     </section>
