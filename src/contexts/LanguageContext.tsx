@@ -74,7 +74,7 @@ const translations: Record<string, Record<string, string>> = {
     'footer.quick-links': 'Quick Links',
     'footer.contact': 'Contact Info',
     'footer.follow': 'Follow Us',
-    'footer.rights': '© 2024 RAMZ Petrol Stations. All rights reserved.',
+    'footer.rights': '© 2023 RAMZ Petrol Stations. All rights reserved.',
     
     // Common
     'common.loading': 'Loading...',
@@ -153,7 +153,7 @@ const translations: Record<string, Record<string, string>> = {
     'footer.quick-links': 'روابط سريعة',
     'footer.contact': 'معلومات الاتصال',
     'footer.follow': 'تابعنا',
-    'footer.rights': '© 2024 محطات رمز للوقود. جميع الحقوق محفوظة.',
+    'footer.rights': '© 2023 محطات رمز للوقود. جميع الحقوق محفوظة.',
     
     // Common
     'common.loading': 'جاري التحميل...',

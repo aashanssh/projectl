@@ -64,15 +64,15 @@ const Support: React.FC = () => {
       icon: Phone,
       title: 'Phone',
       titleAr: 'الهاتف',
-      value: '920000000',
-      action: 'tel:920000000'
+      value: '+966173143345',
+      action: 'tel:+966173143345'
     },
     {
       icon: Mail,
       title: 'Email',
       titleAr: 'البريد الإلكتروني',
-      value: 'support@ramz.sa',
-      action: 'mailto:support@ramz.sa'
+      value: 'info@ramz.network',
+      action: 'mailto:info@ramz.network'
     },
     {
       icon: MapPin,
@@ -94,6 +94,12 @@ const Support: React.FC = () => {
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (message.trim() && selectedCategory) {
+      const subject = `Support Request - ${selectedCategory}`;
+      const body = `Category: ${selectedCategory}%0A%0AMessage:%0A${encodeURIComponent(message)}`;
+
+      // Open user's email client with prefilled info
+      window.location.href = `mailto:info@ramz.network?subject=${encodeURIComponent(subject)}&body=${body}`;
+
       setIsSubmitted(true);
       setMessage('');
       setSelectedCategory('');
@@ -253,7 +259,7 @@ const Support: React.FC = () => {
                 <div className="mt-4 p-4 bg-green-100 border border-green-400 text-green-700 rounded-lg flex items-center">
                   <CheckCircle className="w-5 h-5 mr-2 rtl:ml-2 rtl:mr-0" />
                   <span className={`${language.code === 'ar' ? 'font-arabic' : ''}`}>
-                    {language.code === 'en' ? 'Message sent successfully!' : 'تم إرسال الرسالة بنجاح!'}
+                    {language.code === 'en' ? 'Message window opened in your mail client!' : 'تم فتح الرسالة في بريدك الإلكتروني!'}
                   </span>
                 </div>
               )}
@@ -291,4 +297,4 @@ const Support: React.FC = () => {
   );
 };
 
-export default Support; 
+export default Support;

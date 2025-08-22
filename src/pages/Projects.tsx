@@ -58,19 +58,19 @@ const Projects: React.FC = () => {
 
   const achievements = [
     {
-      number: '50+',
+      number: '11+',
       label: 'Stations Built',
       labelAr: 'محطة تم بناؤها',
       icon: Award
     },
     {
-      number: '15',
+      number: '3',
       label: 'Cities Covered',
       labelAr: 'مدينة تم تغطيتها',
       icon: MapPin
     },
     {
-      number: '1000+',
+      number: '50+',
       label: 'Jobs Created',
       labelAr: 'وظيفة تم إنشاؤها',
       icon: Users

@@ -30,7 +30,7 @@ const Contact: React.FC = () => {
       icon: Phone,
       title: 'Phone',
       titleAr: 'الهاتف',
-      contact: '920000000',
+      contact: '+966173143345',
       description: '24/7 Customer Service',
       descriptionAr: 'خدمة العملاء على مدار الساعة',
       color: 'bg-yellow-500'
@@ -71,7 +71,7 @@ const Contact: React.FC = () => {
       name: 'Customer Service',
       nameAr: 'خدمة العملاء',
       email: 'customerservice@ramzpetrol.com',
-      phone: '920000001',
+      phone: '+966173143345',
       description: 'General inquiries and support',
       descriptionAr: 'الاستفسارات العامة والدعم'
     },
@@ -79,7 +79,7 @@ const Contact: React.FC = () => {
       name: 'Business Development',
       nameAr: 'تطوير الأعمال',
       email: 'business@ramzpetrol.com',
-      phone: '920000002',
+      phone: '+966173143345',
       description: 'Partnerships and opportunities',
       descriptionAr: 'الشراكات والفرص'
     },
@@ -87,7 +87,7 @@ const Contact: React.FC = () => {
       name: 'Technical Support',
       nameAr: 'الدعم التقني',
       email: 'tech@ramzpetrol.com',
-      phone: '920000003',
+      phone: '+966173143345',
       description: 'Technical issues and app support',
       descriptionAr: 'المشاكل التقنية ودعم التطبيق'
     },
@@ -95,7 +95,7 @@ const Contact: React.FC = () => {
       name: 'Media Relations',
       nameAr: 'العلاقات الإعلامية',
       email: 'media@ramzpetrol.com',
-      phone: '920000004',
+      phone: '+966173143345',
       description: 'Press inquiries and media support',
       descriptionAr: 'الاستفسارات الصحفية والدعم الإعلامي'
     }
@@ -322,7 +322,7 @@ const Contact: React.FC = () => {
               </p>
               <button className="bg-white text-yellow-600 px-6 py-3 rounded-lg hover:bg-gray-50 transition-colors font-semibold w-full">
                 <span className={`${language.code === 'ar' ? 'font-arabic' : ''}`}>
-                  {language.code === 'en' ? 'Call Now: 920000000' : 'اتصل الآن: 920000000'}
+                  {language.code === 'en' ? 'Call Now: +966173143345' : 'اتصل الآن:+966173143345'}
                 </span>
               </button>
             </div>

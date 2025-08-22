@@ -74,12 +74,12 @@ const Franchises: React.FC = () => {
           {/* Page Header */}
           <div className="text-center mb-20">
             <h1 className="font-bold text-5xl md:text-7xl text-white mb-6 drop-shadow-2xl">
-              {language.code === 'en' ? 'Franchises' : 'الامتيازات'}
+              {language.code === 'en' ? '' : ''}
             </h1>
             <p className="text-xl md:text-2xl text-white/90 max-w-4xl mx-auto leading-relaxed drop-shadow-lg">
               {language.code === 'en' 
-                ? 'Discover our network of premium fuel stations and business opportunities across Saudi Arabia' 
-                : 'اكتشف شبكتنا من محطات الوقود المتميزة وفرص الأعمال في جميع أنحاء المملكة العربية السعودية'
+                ? '' 
+                : ''
               }
             </p>
           </div>

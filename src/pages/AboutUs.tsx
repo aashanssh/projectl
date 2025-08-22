@@ -67,23 +67,24 @@ const AboutUs: React.FC = () => {
     }
   ];
 
+  //leadership team here
   const team = [
     {
-      name: 'Ahmed Al-Rashid',
+      name: '',
       nameAr: 'أحمد الراشد',
       position: 'CEO & Founder',
       positionAr: 'الرئيس التنفيذي والمؤسس',
       image: '/team/ceo.jpg'
     },
     {
-      name: 'Sarah Al-Zahra',
+      name: '',
       nameAr: 'سارة الزهراء',
       position: 'Operations Director',
       positionAr: 'مدير العمليات',
       image: '/team/operations.jpg'
     },
     {
-      name: 'Mohammed Al-Sabah',
+      name: '',
       nameAr: 'محمد الصباح',
       position: 'Technical Director',
       positionAr: 'المدير التقني',
@@ -124,35 +125,35 @@ const AboutUs: React.FC = () => {
                 language.code === 'ar' ? 'font-arabic' : ''
               }`}>
                 {language.code === 'en' 
-                  ? 'Founded in 2018, RAMZ has grown from a single fuel station to become one of Saudi Arabia\'s most trusted and innovative fuel service providers. Our journey is marked by continuous innovation, unwavering commitment to quality, and deep understanding of our customers\' needs.' 
-                  : 'تأسست رمز في عام 2018، ونمت من محطة وقود واحدة لتصبح واحدة من أكثر مزودي خدمات الوقود ثقة وابتكاراً في المملكة العربية السعودية. رحلتنا مميزة بالابتكار المستمر والالتزام الثابت بالجودة والفهم العميق لاحتياجات عملائنا.'
+                  ? 'Founded in 2023, RAMZ has grown from a single fuel station to become one of Saudi Arabia\'s most trusted and innovative fuel service providers. Our journey is marked by continuous innovation, unwavering commitment to quality, and deep understanding of our customers\' needs.' 
+                  : 'تأسست رمز في عام 2023، ونمت من محطة وقود واحدة لتصبح واحدة من أكثر مزودي خدمات الوقود ثقة وابتكاراً في المملكة العربية السعودية. رحلتنا مميزة بالابتكار المستمر والالتزام الثابت بالجودة والفهم العميق لاحتياجات عملائنا.'
                 }
               </p>
               <p className={`text-lg text-gray-600 ${
                 language.code === 'ar' ? 'font-arabic' : ''
               }`}>
                 {language.code === 'en' 
-                  ? 'Today, we operate over 50 stations across 15 cities, serving thousands of customers daily with premium fuel, exceptional service, and modern facilities that set new industry standards.' 
-                  : 'اليوم، نعمل في أكثر من 50 محطة في 15 مدينة، ونخدم آلاف العملاء يومياً بوقود متميز وخدمة استثنائية ومرافق حديثة تحدد معايير صناعية جديدة.'
+                  ? 'Today, we operate over 11 stations across 3 cities, serving thousands of customers daily with premium fuel, exceptional service, and modern facilities that set new industry standards.' 
+                  : 'اليوم، نعمل في أكثر من 11 محطة في 3 مدينة، ونخدم آلاف العملاء يومياً بوقود متميز وخدمة استثنائية ومرافق حديثة تحدد معايير صناعية جديدة.'
                 }
               </p>
             </div>
             <div className="bg-white rounded-2xl p-8 shadow-lg">
               <div className="grid grid-cols-2 gap-6">
                 <div className="text-center">
-                  <div className="text-4xl font-bold text-yellow-500 mb-2">50+</div>
+                  <div className="text-4xl font-bold text-yellow-500 mb-2">11+</div>
                   <div className={`text-gray-600 ${language.code === 'ar' ? 'font-arabic' : ''}`}>
                     {language.code === 'en' ? 'Stations' : 'محطة'}
                   </div>
                 </div>
                 <div className="text-center">
-                  <div className="text-4xl font-bold text-yellow-500 mb-2">15</div>
+                  <div className="text-4xl font-bold text-yellow-500 mb-2">3</div>
                   <div className={`text-gray-600 ${language.code === 'ar' ? 'font-arabic' : ''}`}>
                     {language.code === 'en' ? 'Cities' : 'مدينة'}
                   </div>
                 </div>
                 <div className="text-center">
-                  <div className="text-4xl font-bold text-yellow-500 mb-2">1000+</div>
+                  <div className="text-4xl font-bold text-yellow-500 mb-2">130+</div>
                   <div className={`text-gray-600 ${language.code === 'ar' ? 'font-arabic' : ''}`}>
                     {language.code === 'en' ? 'Employees' : 'موظف'}
                   </div>

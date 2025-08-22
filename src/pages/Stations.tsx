@@ -24,7 +24,7 @@ const Stations: React.FC = () => {
       status: 'open',
       services: ['fuel', 'wash', 'oil', 'shop'],
       workingHours: '24/7',
-      phone: '920000001'
+      phone: '+966173143345'
     },
     {
       id: '2',
@@ -39,7 +39,7 @@ const Stations: React.FC = () => {
       status: 'open',
       services: ['fuel', 'wash', 'maintenance', 'atm'],
       workingHours: '24/7',
-      phone: '920000002'
+      phone: '+966173143345'
     },
     {
       id: '3',
@@ -54,7 +54,7 @@ const Stations: React.FC = () => {
       status: 'open',
       services: ['fuel', 'oil', 'shop', 'atm'],
       workingHours: '24/7',
-      phone: '920000003'
+      phone: '+966173143345'
     }
   ];
 
